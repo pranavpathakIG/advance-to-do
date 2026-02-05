@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 6px 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<form>
+    <input id="ok" type="text">
+    <button type="button" onclick="myf()">submit</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Time</th>
+            <th>Start</th>
+            <th>Stop</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="ok1"></tbody>
+</table>
+
+<script>
+let myintervel = null;
+function myf(){
+    const a = document.getElementById("ok").value.trim();
+    if (a === "") {
+        alert("please enter something");
+        return;
+    }
+
+    let count = 0;
+
+    const tr = document.createElement("tr");
+
+    const taskTd = document.createElement("td");
+    taskTd.textContent = a;
+
+    const timeTd = document.createElement("td");
+    const time = document.createElement("span");
+    time.textContent = "0:00";
+    timeTd.appendChild(time);
+
+    const startTd = document.createElement("td");
+    const startBtn = document.createElement("button");
+    startBtn.textContent = "start";
+    startTd.appendChild(startBtn);
+
+    const stopTd = document.createElement("td");
+    const stopBtn = document.createElement("button");
+    stopBtn.textContent = "stop";
+    stopTd.appendChild(stopBtn);
+
+    const deleteTd = document.createElement("td");
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "delete";
+    deleteTd.appendChild(deleteBtn);
+
+    function counter(){
+        count++;
+        let min = Math.floor(count / 60);
+        let sec = count % 60;
+        time.textContent = `${min}:${sec < 10 ? "0" : ""}${sec}`;
+    }
+
+    startBtn.onclick = function(){
+        if (myintervel !== null) return;
+        myintervel = setInterval(counter, 1000);
+        startBtn.disabled = true;
+    };
+
+    stopBtn.onclick = function(){
+        clearInterval(myintervel);
+        myintervel = null;
+        startBtn.disabled = false;
+    };
+
+    deleteBtn.onclick = function(){
+        clearInterval(myintervel);
+        tr.remove();
+    };
+
+    tr.append(taskTd, timeTd, startTd, stopTd, deleteTd);
+    
+    document.getElementById("ok1").appendChild(tr);
+
+    document.getElementById("ok").value = "";
+}
+</script>
+
+</body>
+</html>
